@@ -30,6 +30,8 @@ function Robot() {
 
   const initialPosition = useRef(-2);
 
+
+  
   useEffect(() => {
     const handleMouseMove = (event: globalThis.MouseEvent) => {
       pointer.current.x =
@@ -74,6 +76,20 @@ function Robot() {
       initialPosition.current +
       Math.sin(state.clock.elapsedTime * 1.3) * 0.12;
   });
+
+  useEffect(() => {
+  scene.traverse((object: THREE.Object3D) => {
+    if (object instanceof THREE.SkinnedMesh) {
+      console.log("Robot Bones:");
+
+      object.skeleton.bones.forEach((bone) => {
+        console.log(bone.name);
+      });
+    }
+  });
+}, [scene]);
+
+
 
   return (
    <group
