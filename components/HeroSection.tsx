@@ -19,7 +19,7 @@ import * as THREE from "three";
 // ----------------------------------
 
 function Robot() {
-  const { scene } = useGLTF("/models/robo.glb") as any;
+  const { scene } = useGLTF("/models/robo.glb");
 
   const robotRef = useRef<THREE.Group>(null);
 
@@ -30,8 +30,6 @@ function Robot() {
 
   const initialPosition = useRef(-2);
 
-
-  
   useEffect(() => {
     const handleMouseMove = (event: globalThis.MouseEvent) => {
       pointer.current.x =
@@ -78,18 +76,53 @@ function Robot() {
   });
 
   useEffect(() => {
-  scene.traverse((object: THREE.Object3D) => {
-    if (object instanceof THREE.SkinnedMesh) {
-      console.log("Robot Bones:");
+    const bonePairs = [
+      ["LeftShoulder_012", "RightShoulder_016"],
+      ["LeftArm_013", "RightArm_017"],
+      ["LeftForeArm_014", "RightForeArm_018"],
+      ["LeftHand_015", "RightHand_019"],
+    ] as const;
+    const reflection = new THREE.Matrix4().makeScale(-1, 1, 1);
+    const reflectedRotation = new THREE.Matrix4();
 
-      object.skeleton.bones.forEach((bone) => {
-        console.log(bone.name);
-      });
+    // Reflect rotations as S * R * S to preserve proper orientation.
+    scene.updateMatrixWorld(true);
+
+    for (const [leftName, rightName] of bonePairs) {
+      const leftBone = scene.getObjectByName(leftName);
+      const rightBone = scene.getObjectByName(rightName);
+
+      if (
+        !(leftBone instanceof THREE.Bone) ||
+        !(rightBone instanceof THREE.Bone)
+      ) {
+        throw new Error(
+          `Could not find arm bones "${leftName}" and "${rightName}".`
+        );
+      }
+
+      if (!rightBone.parent) {
+        throw new Error(`Right arm bone "${rightName}" has no parent.`);
+      }
+
+      const leftWorldRotation = leftBone.getWorldQuaternion(
+        new THREE.Quaternion()
+      );
+      reflectedRotation.makeRotationFromQuaternion(leftWorldRotation);
+      reflectedRotation.premultiply(reflection).multiply(reflection);
+
+      const reflectedWorldRotation = new THREE.Quaternion()
+        .setFromRotationMatrix(reflectedRotation);
+      const parentWorldRotation = rightBone.parent.getWorldQuaternion(
+        new THREE.Quaternion()
+      );
+
+      rightBone.quaternion.copy(
+        parentWorldRotation.invert().multiply(reflectedWorldRotation)
+      );
+      scene.updateMatrixWorld(true);
     }
-  });
-}, [scene]);
-
-
+  }, [scene]);
 
   return (
    <group
