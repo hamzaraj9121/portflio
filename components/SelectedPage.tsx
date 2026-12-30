@@ -119,11 +119,11 @@ export default function ProjectsSection() {
       {/* Background details */}
       <div className="pointer-events-none absolute inset-0 opacity-40 [background-image:radial-gradient(#c9c5bb_1px,transparent_1px)] [background-size:28px_28px]" />
 
-      <div className="absolute left-6 top-8 z-30 text-xs tracking-[0.3em] text-amber-600 md:left-12 md:top-12">
+      <div className="absolute left-6 top-24 z-30 text-xs tracking-[0.3em] text-amber-600 md:left-12 min-[1100px]:top-12">
         05 · SELECTED PROJECTS
       </div>
 
-      <div className="absolute right-6 top-8 z-30 hidden text-xs tracking-[0.3em] text-neutral-500 md:right-12 md:top-12 md:block">
+      <div className="absolute right-6 top-24 z-30 hidden text-xs tracking-[0.3em] text-neutral-500 md:right-12 min-[1100px]:top-12 md:block">
         SCROLL TO EXPLORE
       </div>
 
@@ -132,10 +132,10 @@ export default function ProjectsSection() {
         {projects.map((project, index) => (
           <article
             key={project.number}
-            className="project-card absolute left-1/2 top-1/2 w-[88vw] max-w-[400px] -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-white/80 bg-[#fffdf7] p-6 shadow-[0_30px_70px_rgba(0,0,0,0.12)] lg:w-[390px] lg:h-[370px]"
+            className="project-card absolute left-1/2 top-1/2 w-[88vw] max-w-[400px] -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-white/80 bg-[#fffdf7] p-4 shadow-[0_30px_70px_rgba(0,0,0,0.12)] sm:p-6 lg:h-[370px] lg:w-[390px]"
             style={{ zIndex: index + 1 }}
           >
-            <div className="mb-4 mt-4 h-[140px] overflow-hidden  bg-neutral-200">
+            <div className="mb-4 mt-4 h-28 overflow-hidden bg-neutral-200 md:h-[140px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={project.image}
@@ -144,7 +144,7 @@ export default function ProjectsSection() {
               />
             </div>
 
-            <h2 className="font-mono text-2xl leading-tight tracking-tight">
+            <h2 className="font-mono text-[clamp(1.1rem,5.5vw,1.5rem)] leading-tight tracking-tight">
               {project.title}
             </h2>
 
@@ -156,7 +156,7 @@ export default function ProjectsSection() {
               {project.technologies.map((technology) => (
                 <span
                   key={technology}
-                  className="rounded-full border border-neutral-200 px-3 py-1 text-xs text-neutral-600"
+                  className="max-w-full min-w-0 break-words rounded-full border border-neutral-200 px-3 py-1 text-xs text-neutral-600 [overflow-wrap:anywhere]"
                 >
                   {technology}
                 </span>

@@ -35,7 +35,7 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative min-h-screen overflow-hidden bg-[#ffbd24] px-6 py-13 text-[#171717] sm:px-10 lg:px-[6%] lg:py-28"
+      className="relative min-h-screen overflow-hidden bg-[#ffbd24] px-6 pb-13 pt-24 text-[#171717] sm:px-10 lg:px-[6%] lg:py-28"
     >
       {/* Subtle dotted texture */}
       <div
@@ -79,7 +79,7 @@ export default function ContactSection() {
 
           <a
             href="mailto:CEO@byhamza.com"
-            className="mt-10 inline-flex min-h-15 items-center gap-5 rounded-full bg-[#171719] px-6 font-mono text-base text-[#ffbd24] transition-transform duration-300 hover:-translate-y-1 sm:px-10"
+            className="mt-10 inline-flex min-h-15 w-full max-w-sm items-center justify-between gap-5 rounded-full bg-[#171719] px-5 font-mono text-base text-[#ffbd24] transition-transform duration-300 hover:-translate-y-1 sm:w-auto sm:justify-start sm:px-10"
           >
             CEO@byhamza.com
             <span aria-hidden="true" className="text-xl">→</span>
@@ -178,7 +178,7 @@ export default function ContactSection() {
 
             <button
               type="submit"
-              className="inline-flex min-h-15 items-center gap-5 rounded-full bg-[#171719] px-10 font-mono text-base text-[#ffbd24] transition-transform duration-300 hover:-translate-y-1"
+              className="inline-flex min-h-15 w-full items-center justify-between gap-5 rounded-full bg-[#171719] px-5 font-mono text-base text-[#ffbd24] transition-transform duration-300 hover:-translate-y-1 sm:w-auto sm:justify-start sm:px-10"
             >
               Send message
               <span aria-hidden="true" className="text-xl">→</span>
