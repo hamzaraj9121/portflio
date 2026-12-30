@@ -99,11 +99,11 @@ export default function KindWords() {
       aria-label="Kind words from collaborators"
       className="relative flex min-h-screen min-h-[100svh] items-center justify-center overflow-hidden bg-[#faf8f1] text-[#242420]"
     >
-      <header className="absolute left-6 top-8 z-20 md:left-12 md:top-12">
+      <header className="absolute left-6 top-24 z-20 md:left-12 min-[1100px]:top-12">
         <p className="m-0 font-mono text-[10px] tracking-[0.24em] text-[#a18a52] sm:text-xs">
           07 · KIND WORDS
         </p>
-        <h2 className="mt-3 font-mono text-2xl font-medium tracking-tight sm:text-3xl">
+        <h2 className="mt-3 font-mono text-[clamp(1.35rem,4vw,1.875rem)] font-medium tracking-tight">
           Notes from the people
           <br />
           I&apos;ve worked with.

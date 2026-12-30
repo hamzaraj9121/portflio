@@ -245,24 +245,26 @@ export default function Header() {
   }, [menuOpen]);
 
   return (
-    <header
-      aria-hidden={!headerVisible && !menuOpen}
-      inert={!headerVisible && !menuOpen}
-      className={`fixed inset-x-0 top-4 z-50 px-4 transition-[transform,opacity,visibility]
-      duration-500 ease-out md:top-6 ${
+    <>
+      <header
+        aria-hidden={!headerVisible && !menuOpen}
+        inert={!headerVisible && !menuOpen}
+        className={`fixed inset-x-0 top-[max(1rem,env(safe-area-inset-top))] z-50 flex
+      justify-center px-4 transition-[transform,opacity,visibility]
+      duration-500 ease-out md:top-6 md:block ${
         headerVisible || menuOpen
           ? "visible translate-y-0 opacity-100"
           : "invisible -translate-y-[calc(100%+16px)] opacity-0"
-      }`}
-    >
-      <nav
-        aria-label="Main navigation"
-        className="relative mx-auto flex h-16 w-[122px] items-center justify-between
+        }`}
+      >
+        <nav
+          aria-label="Main navigation"
+          className="relative mx-auto flex h-16 w-[122px] items-center justify-between
         rounded-full border border-black/[0.08] bg-[#faf8f3]/95 px-3
         shadow-[0_12px_34px_rgba(40,35,20,0.13)] backdrop-blur-xl
         md:h-[54px] md:w-fit md:max-w-[calc(100vw-48px)] md:gap-4
         md:bg-[#faf8f3]/85 md:px-2 md:shadow-[0_10px_32px_rgba(40,35,20,0.08)]"
-      >
+        >
         <a
           href="#home"
           aria-label="Hamza portfolio home"
@@ -354,7 +356,8 @@ export default function Header() {
             />
           </span>
         </button>
-      </nav>
+        </nav>
+      </header>
 
       {menuOpen && (
         <div
@@ -364,9 +367,12 @@ export default function Header() {
           aria-modal="true"
           aria-label="Mobile navigation"
           data-lenis-prevent
-          className="fixed inset-0 z-[60] flex min-h-[100svh]
-          flex-col overflow-y-auto bg-[#f5b826] px-6 pb-6 pt-5 text-[#171717]
-          sm:px-10 sm:pb-8 sm:pt-7 md:hidden"
+          className="fixed inset-0 z-[60] flex h-[100dvh] min-h-[100svh]
+          flex-col overflow-y-auto bg-[#f5b826] px-6 text-[#171717]
+          pt-[calc(env(safe-area-inset-top)+1.25rem)]
+          pb-[calc(env(safe-area-inset-bottom)+1.5rem)]
+          sm:px-10 sm:pt-[calc(env(safe-area-inset-top)+1.75rem)]
+          sm:pb-[calc(env(safe-area-inset-bottom)+2rem)] md:hidden"
         >
           <div className="flex items-center justify-between">
             <a
@@ -379,7 +385,7 @@ export default function Header() {
             </a>
             <button
               ref={closeButtonRef}
-              type="button" 
+              type="button"
               aria-label="Close navigation menu"
               onClick={() => setMenuOpen(false)}
               className="grid size-11 place-items-center rounded-full border border-black/20
@@ -392,7 +398,7 @@ export default function Header() {
 
           <nav
             aria-label="Mobile navigation links"
-            className="my-auto flex w-full flex-col py-8"
+            className="my-auto flex w-full flex-col py-6 sm:py-8"
           >
             {navItems.map(({ label, href }, index) => (
               <a
@@ -448,6 +454,6 @@ export default function Header() {
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }

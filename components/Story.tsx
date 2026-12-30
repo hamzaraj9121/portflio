@@ -115,7 +115,7 @@ export default function Story() {
         <p
           ref={textRef}
           aria-label={story}
-          className="m-0 w-full max-w-[880px] text-center font-mono text-[28px] font-medium leading-[1.35] md:text-[36px] lg:text-[44px]"
+          className="m-0 w-full min-w-0 max-w-[880px] text-center font-mono text-[clamp(1.5rem,4.3vw,2.75rem)] font-medium leading-[1.35]"
         >
           <span aria-hidden="true">
             {Array.from(story, (character, index) => (

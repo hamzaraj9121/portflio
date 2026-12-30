@@ -22,7 +22,7 @@ export default function AboutSection() {
             03 · ABOUT
           </p>
 
-          <h2 className="mb-4 font-mono text-3xl font-medium leading-[1.08] tracking-tight text-[#191919] sm:text-4xl lg:text-[46px]">
+          <h2 className="mb-4 font-mono text-[clamp(1.9rem,6vw,2.9rem)] font-medium leading-[1.08] tracking-tight text-[#191919]">
             Nice to <span className="text-amber-500">meet you,</span>
             <br />
             I&apos;m Hamza.
@@ -52,7 +52,7 @@ export default function AboutSection() {
   </p>
           </div>
 
-          <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
+          <div className="mt-6 grid grid-cols-1 gap-2 min-[480px]:grid-cols-3 sm:gap-3">
             {stats.map((stat) => (
               <div
                 key={stat.value}
@@ -78,7 +78,7 @@ export default function AboutSection() {
           </span>
 
           <div className="relative z-10 px-5 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-12">
-            <blockquote className="max-w-md font-mono text-2xl font-medium leading-[1.25] tracking-tight text-[#171717] sm:text-3xl">
+            <blockquote className="max-w-md font-mono text-[clamp(1.35rem,3vw,1.875rem)] font-medium leading-[1.25] tracking-tight text-[#171717]">
               I believe in building things that make people say,
               <span className="mt-1 block">
                 &ldquo;That&apos;s different.&rdquo;

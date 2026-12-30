@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -71,14 +71,18 @@ export default function Skills() {
   const sectionRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const progressFillRef = useRef<HTMLDivElement>(null);
+  const currentSkillRef = useRef(1);
+  const [currentSkill, setCurrentSkill] = useState(1);
 
   useGSAP(
     () => {
       const section = sectionRef.current;
       const viewport = viewportRef.current;
       const track = trackRef.current;
+      const progressFill = progressFillRef.current;
 
-      if (!section || !viewport || !track) return;
+      if (!section || !viewport || !track || !progressFill) return;
 
       const media = gsap.matchMedia();
 
@@ -100,6 +104,11 @@ export default function Skills() {
           const getDistance = () =>
             Math.max(0, track.scrollWidth - viewport.clientWidth);
 
+          gsap.set(progressFill, {
+            scaleX: 1 / skills.length,
+            transformOrigin: "left center",
+          });
+
           gsap.to(track, {
             x: () => -getDistance(),
             ease: "none",
@@ -111,6 +120,22 @@ export default function Skills() {
               pinSpacing: true,
               scrub: 1,
               invalidateOnRefresh: true,
+              onUpdate: ({ progress }) => {
+                const progressScale =
+                  1 / skills.length +
+                  progress * (1 - 1 / skills.length);
+                const nextSkill = Math.min(
+                  skills.length,
+                  Math.floor(progress * skills.length) + 1
+                );
+
+                gsap.set(progressFill, { scaleX: progressScale });
+
+                if (nextSkill !== currentSkillRef.current) {
+                  currentSkillRef.current = nextSkill;
+                  setCurrentSkill(nextSkill);
+                }
+              },
             },
           });
         }
@@ -205,11 +230,11 @@ export default function Skills() {
         </div>
 
         <div className="skills-progress">
-          <span>01</span>
+          <span>{String(currentSkill).padStart(2, "0")}</span>
           <div className="skills-progress-line">
-            <div className="skills-progress-fill" />
+            <div ref={progressFillRef} className="skills-progress-fill" />
           </div>
-          <span>06</span>
+          <span>{String(skills.length).padStart(2, "0")}</span>
         </div>
       </div>
     </section>
