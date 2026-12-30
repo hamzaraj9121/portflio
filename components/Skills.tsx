@@ -50,12 +50,12 @@ const skills: Skill[] = [
     technologies: ["MongoDB", "Database Design", "Caching", "System Design"],
   },
   {
-    number: "05",
-    category: "3D & CREATIVE DEVELOPMENT",
-    title: "Beyond the flat screen.",
+     number: "05",
+    category: "AI AGENTS & AUTOMATION",
+    title: "Beyond the chatbot.",
     description:
-      "Creating immersive web experiences with interactive 3D scenes, cursor-responsive objects, and carefully orchestrated motion.",
-    technologies: ["Three.js", "React Three Fiber", "Drei", "GSAP"],
+      "Creating AI agents that understand intent, search your knowledge base, call tools and automate everyday workflows.",
+    technologies: ["LangChain", "LangGraph", "n8n", "MCP"],
   },
   {
     number: "06",

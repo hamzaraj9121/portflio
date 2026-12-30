@@ -8,8 +8,7 @@ import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const story =
-  "I'm Hamza — a full-stack developer. I specialize in building modern, responsive web applications using React, Next.js, and TypeScript. My passion is turning creative ideas into meaningful digital experiences.";
-
+"I'm Muhammad Hamza, a full-stack developer and AI agent specialist from Faisalabad. I build modern, responsive web apps with React, Next.js, and TypeScript, and AI agents that automate real work. My passion is turning creative ideas into useful digital experiences.";
 export default function Story() {
   const sectionRef = useRef<HTMLElement>(null);
   const textRef = useRef<HTMLParagraphElement>(null);
