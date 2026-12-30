@@ -30,20 +30,26 @@ export default function AboutSection() {
 
           <div className="max-w-3xl space-y-5 text-base leading-8 text-slate-600 sm:text-lg sm:leading-9">
             <p>
-              I&apos;m a full-stack developer from Pakistan with 3+ years of
-              experience creating useful, engaging digital experiences.
-            </p>
-            <p>
-              I build with{" "}
-              <strong className="font-medium text-[#191919]">
-                React, Angular, Next.js, Node.js, Express, Laravel, MongoDB,
-                and MySQL.
-              </strong>{" "}
-              Lately, I&apos;m exploring{" "}
-              <strong className="font-medium text-[#191919]">
-                Three.js, GSAP, WebGL, and AI-powered creative tools.
-              </strong>
-            </p>
+    I&apos;m Muhammad Hamza, a full-stack developer and AI agent specialist
+    from Faisalabad, Pakistan, with 3+ years of experience building useful,
+    engaging digital experiences.
+  </p>
+  <p>
+    I work with{" "}
+    <strong className="font-medium text-[#191919]">
+      React, Next.js, Node.js, Express, Python, MongoDB, and MySQL
+    </strong>
+    , and build{" "}
+    <strong className="font-medium text-[#191919]">
+      AI agents and automation with LLMs, RAG, and n8n.
+    </strong>
+  </p>
+  <p>
+    I also bring interfaces to life with GSAP, and I&apos;m currently exploring{" "}
+    <strong className="font-medium text-[#191919]">
+      Three.js, WebGL, and AI-powered creative tools.
+    </strong>
+  </p>
           </div>
 
           <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">

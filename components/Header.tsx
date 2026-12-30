@@ -379,7 +379,7 @@ export default function Header() {
             </a>
             <button
               ref={closeButtonRef}
-              type="button"
+              type="button" 
               aria-label="Close navigation menu"
               onClick={() => setMenuOpen(false)}
               className="grid size-11 place-items-center rounded-full border border-black/20

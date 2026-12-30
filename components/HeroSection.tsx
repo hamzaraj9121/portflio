@@ -301,19 +301,19 @@ export default function Hero() {
           </p>
 
           <h1 className="hero-title">
-            Building full-
+            AI-Agent &
             <br />
-            stack
+            automation workflows
             <br />
-            <span>applications</span>
+            <span>Optimization</span>
             <br />
-            that matter.
+            Specialist
           </h1>
 
           <p className="hero-description">
-            Full-stack developer specializing in building
-            exceptional web and mobile applications — from
-            fluid 3D interfaces to pixel-perfect UI.
+           Full-stack developer and AI agent specialist in Faisalabad,
+            building smart chatbots, automation workflows and
+            fast, responsive mobile and web apps 
           </p>
 
           <div className="hero-actions">
